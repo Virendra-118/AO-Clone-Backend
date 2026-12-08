@@ -1,0 +1,65 @@
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\appsettings.Development.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\appsettings.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.staticwebassets.runtime.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.staticwebassets.endpoints.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.exe
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.deps.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.runtimeconfig.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.runtimeconfig.dev.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Tax & Accounts Module Clone Implementation.pdb
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\DnsClient.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Microsoft.OpenApi.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\MongoDB.Bson.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\MongoDB.Driver.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\SharpCompress.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Snappier.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\bin\Debug\net11.0\ZstdSharp.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.csproj.AssemblyReference.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\HotReload\browser-tools-key.public.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\HotReload\browser-tools-key.private.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\rpswa.dswa.cache.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.AssemblyInfoInputs.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.AssemblyInfo.cs
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.csproj.CoreCompileInputs.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\rjimswa.dswa.cache.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\rjsmrazor.dswa.cache.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\rjsmcshtml.dswa.cache.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\jsmodules\jsmodules.build.manifest.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\scopedcss\scopedcss.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\scopedcss\bundle\Tax & Accounts Module Clone Implementation.styles.css
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\compressed\nepe4ua4hz-{0}-tchfgznwy8-tchfgznwy8.gz
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\compressed\lp0o2m24zs-{0}-yazxxt03je-yazxxt03je.gz
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\compressed\rsk64mw0jz-{0}-v1vy2to33n-v1vy2to33n.gz
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\compressed\cvvw22i418-{0}-ysew0n4kjn-ysew0n4kjn.gz
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\staticwebassets.build.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\staticwebassets.build.json.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\staticwebassets.development.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\staticwebassets.build.endpoints.json
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\swae.build.ex.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Ac.84231A10.Up2Date
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\refint\Tax & Accounts Module Clone Implementation.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.pdb
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\Tax & Accounts Module Clone Implementation.genruntimeconfig.cache
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\ref\Tax & Accounts Module Clone Implementation.dll
+C:\Users\CT_USER\Desktop\AO\Tax & Accounts Module Clone Implementation\Tax & Accounts Module Clone Implementation\obj\Debug\net11.0\staticwebassets.upToDateCheck.txt

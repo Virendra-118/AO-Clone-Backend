@@ -1,0 +1,166 @@
+[
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/ActingOfficeUser",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "GetUserById",
+    "RelativePath": "api/ActingOfficeUser/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "Login",
+    "RelativePath": "api/ActingOfficeUser/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.ActingOfficeUsers.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "Register",
+    "RelativePath": "api/ActingOfficeUser/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.ActingOfficeUsers.RegisterDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
+    "Method": "AddClient",
+    "RelativePath": "api/ClientControllers",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.Business.BusinessClientDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
+    "Method": "GetClientById",
+    "RelativePath": "api/ClientControllers/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
+    "Method": "AddClient",
+    "RelativePath": "api/ClientControllers/add",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.Business.BusinessClientDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
+    "Method": "GetAllClients",
+    "RelativePath": "api/ClientControllers/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
+    "Method": "DeleteClient",
+    "RelativePath": "api/ClientControllers/delete",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
+    "Method": "UpdateClient",
+    "RelativePath": "api/ClientControllers/update",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.Business.BusinessClientDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "CreateSA100Return",
+    "RelativePath": "api/sa100return",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sa100Return",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SA100Return",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

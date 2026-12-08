@@ -1,0 +1,6 @@
+@Tax___Accounts_Module_Clone_Implementation_HostAddress = http://localhost:5042
+
+GET {{Tax___Accounts_Module_Clone_Implementation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

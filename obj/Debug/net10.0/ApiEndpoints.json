@@ -1,0 +1,60 @@
+[
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/ActingOfficeUser",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "GetUserById",
+    "RelativePath": "api/ActingOfficeUser/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "Login",
+    "RelativePath": "api/ActingOfficeUser/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.ActingOfficeUsers.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
+    "Method": "Register",
+    "RelativePath": "api/ActingOfficeUser/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.ActingOfficeUsers.RegisterDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

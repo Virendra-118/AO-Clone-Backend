@@ -1,0 +1,664 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Tax & Accounts Module Clone Implementation",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/ActingOfficeUser/register": {
+      "post": {
+        "tags": [
+          "ActingOfficeUser"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ActingOfficeUser/login": {
+      "post": {
+        "tags": [
+          "ActingOfficeUser"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ActingOfficeUser": {
+      "get": {
+        "tags": [
+          "ActingOfficeUser"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ActingOfficeUser/{id}": {
+      "get": {
+        "tags": [
+          "ActingOfficeUser"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ClientControllers/add": {
+      "post": {
+        "tags": [
+          "ClientControllers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ClientControllers": {
+      "post": {
+        "tags": [
+          "ClientControllers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ClientControllers/update": {
+      "post": {
+        "tags": [
+          "ClientControllers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessClientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ClientControllers/delete": {
+      "post": {
+        "tags": [
+          "ClientControllers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ClientControllers/{id}": {
+      "get": {
+        "tags": [
+          "ClientControllers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ClientControllers/all": {
+      "get": {
+        "tags": [
+          "ClientControllers"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sa100return": {
+      "post": {
+        "tags": [
+          "SA100ReturnControllers"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SA100Return"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SA100Return"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SA100Return"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BusinessClientDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "businessName": {
+            "type": "string",
+            "nullable": true
+          },
+          "businessType": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPerson": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA100ChildBenefitChargeForm": {
+        "type": "object",
+        "properties": {
+          "dR_Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "box1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box2": {
+            "type": "number",
+            "format": "double"
+          },
+          "box3": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA100FinishingTaxReturnForm": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "SA100Form": {
+        "type": "object",
+        "properties": {
+          "income": {
+            "$ref": "#/components/schemas/SA100IncomeForm"
+          },
+          "taxRelief": {
+            "$ref": "#/components/schemas/SA100TaxReliefsForm"
+          },
+          "childBenefit": {
+            "$ref": "#/components/schemas/SA100ChildBenefitChargeForm"
+          },
+          "studentLoan": {
+            "$ref": "#/components/schemas/SA100StudentLoanForm"
+          },
+          "finishingTaxReturn": {
+            "$ref": "#/components/schemas/SA100FinishingTaxReturnForm"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA100IncomeForm": {
+        "type": "object",
+        "properties": {
+          "box1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box_1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box3": {
+            "type": "number",
+            "format": "double"
+          },
+          "box4": {
+            "type": "number",
+            "format": "double"
+          },
+          "box4_1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box7": {
+            "type": "number",
+            "format": "double"
+          },
+          "box9": {
+            "type": "number",
+            "format": "double"
+          },
+          "box17": {
+            "type": "number",
+            "format": "double"
+          },
+          "box19": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA100LoanTypes": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SA100Return": {
+        "type": "object",
+        "properties": {
+          "sA100": {
+            "$ref": "#/components/schemas/SA100Form"
+          },
+          "sA102": {
+            "$ref": "#/components/schemas/SA102Form"
+          },
+          "sA103": {
+            "$ref": "#/components/schemas/SA103SForm"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA100StudentLoanForm": {
+        "type": "object",
+        "properties": {
+          "dR_Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "box1": {
+            "type": "string",
+            "nullable": true
+          },
+          "box2": {
+            "type": "number",
+            "format": "double"
+          },
+          "box3": {
+            "type": "number",
+            "format": "double"
+          },
+          "loanType": {
+            "$ref": "#/components/schemas/SA100LoanTypes"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA100TaxReliefsForm": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "utr": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "docId": {
+            "type": "string",
+            "nullable": true
+          },
+          "dR_Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "box1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box1_1per": {
+            "type": "number",
+            "format": "double"
+          },
+          "box1_1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box2": {
+            "type": "number",
+            "format": "double"
+          },
+          "box3": {
+            "type": "number",
+            "format": "double"
+          },
+          "box4": {
+            "type": "number",
+            "format": "double"
+          },
+          "box5": {
+            "type": "number",
+            "format": "double"
+          },
+          "box6": {
+            "type": "number",
+            "format": "double"
+          },
+          "box7": {
+            "type": "number",
+            "format": "double"
+          },
+          "box13": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA102Form": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "utr": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "docId": {
+            "type": "string",
+            "nullable": true
+          },
+          "dR_Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "box1": {
+            "type": "number",
+            "format": "double"
+          },
+          "box2": {
+            "type": "number",
+            "format": "double"
+          },
+          "box3": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SA103SForm": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "utr": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDeleted": {
+            "type": "boolean"
+          },
+          "docId": {
+            "type": "string",
+            "nullable": true
+          },
+          "dR_Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "postcode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Enter your JWT token.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "ActingOfficeUser"
+    },
+    {
+      "name": "ClientControllers"
+    },
+    {
+      "name": "SA100ReturnControllers"
+    }
+  ]
+}
