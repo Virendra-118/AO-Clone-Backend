@@ -22,5 +22,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms
 
         [BsonIgnoreIfNull]
         public string DR_Id { get; set; }
+
     }
 }

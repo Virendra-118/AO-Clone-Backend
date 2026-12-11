@@ -1,5 +1,281 @@
 [
   {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "AddMainFormData",
+    "RelativePath": "api/{clientId}/AddMainFormData/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "formData",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms.SA100Form",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "AddSA102Form",
+    "RelativePath": "api/{clientId}/AddSA102Form/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "sa102Form",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms.SA102Form",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "AddSA103SForm",
+    "RelativePath": "api/{clientId}/AddSA103SForm/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "sa103SForm",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms.SA103SForm",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "DeleteMainFormData",
+    "RelativePath": "api/{clientId}/DeleteMainFormData/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "GetAllReturns",
+    "RelativePath": "api/{clientId}/GetAllReturns",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "GetMainFormData",
+    "RelativePath": "api/{clientId}/GetMainFormData/{returnId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "CreateSA100Return",
+    "RelativePath": "api/{clientId}/NewReturn",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "YearId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Description",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsSA102",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsSA103S",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "UpdateMainFormData",
+    "RelativePath": "api/{clientId}/UpdateMainFormData/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "formData",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms.SA100Form",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "UpdateSA100Return",
+    "RelativePath": "api/{clientId}/UpdateReturn/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "req",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.SA100.CreateSA100ReturnRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "UpdateSA102Form",
+    "RelativePath": "api/{clientId}/UpdateSA102Form/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "sa102Form",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms.SA102Form",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "UpdateSA103SForm",
+    "RelativePath": "api/{clientId}/UpdateSA103SForm/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "sa103SForm",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms.SA103SForm",
+        "IsRequired": true
+      },
+      {
+        "Name": "clientId",
+        "Type": "",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.ActingOfficeUserController",
     "Method": "GetAllUsers",
     "RelativePath": "api/ActingOfficeUser",
@@ -142,22 +418,6 @@
       {
         "Name": "dto",
         "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.Business.BusinessClientDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
-    "Method": "CreateSA100Return",
-    "RelativePath": "api/sa100return",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "sa100Return",
-        "Type": "Tax___Accounts_Module_Clone_Implementation.Models.SA100Return",
         "IsRequired": true
       }
     ],
