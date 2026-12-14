@@ -31,7 +31,7 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms
         public decimal Box7 { get; set; }
 
         [BsonElement("box13"), BsonIgnoreIfDefault]
-        public decimal Box13 { get; set; }
+        public bool Box13 { get; set; }
 
         public decimal? amount { get; set; }
 

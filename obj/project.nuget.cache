@@ -27,5 +27,18 @@
     "C:\\Users\\CT_USER\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.19.2\\system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512",
     "C:\\Users\\CT_USER\\.nuget\\packages\\zstdsharp.port\\0.7.3\\zstdsharp.port.0.7.3.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "C:\\Users\\CT_USER\\Desktop\\AO\\Tax & Accounts Module Clone Implementation\\Tax & Accounts Module Clone Implementation\\Tax & Accounts Module Clone Implementation.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\CT_USER\\Desktop\\AO\\Tax & Accounts Module Clone Implementation\\Tax & Accounts Module Clone Implementation\\Tax & Accounts Module Clone Implementation.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    }
+  ]
 }

@@ -7,6 +7,7 @@ using Tax___Accounts_Module_Clone_Implementation.Models;
 using Tax___Accounts_Module_Clone_Implementation.Models.Clients;
 using Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms;
 using Tax___Accounts_Module_Clone_Implementation.Services;
+using Tax___Accounts_Module_Clone_Implementation.DTOs.TaxReturn;
 
 namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
 {
@@ -20,26 +21,43 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
             _returnformdata = context.SA100Returns;
         }
 
+
         [HttpPost("NewReturn")]
-        public async Task<IActionResult> CreateSA100Return(string clientId,CreateSA100ReturnRequest req)
+        public async Task<IActionResult> CreateSA100Return(
+            [FromRoute] string clientId,
+            [FromBody] TaxReturnDto req)
         {
             try
             {
                 if (!ObjectId.TryParse(clientId, out _))
-                    throw new Exception("Client ID is invalid");
+                {
+                    return BadRequest(new
+                    {
+                        message = "Client ID is invalid."
+                    });
+                }
+
+                if (req == null)
+                {
+                    return BadRequest(new
+                    {
+                        message = "Request data is required."
+                    });
+                }
 
                 var rec = new SA100Return
                 {
-                    Description = req.Description,
-                    YearId = req.YearId
+                    ClientId = clientId,
+                    YearId = req.YearId,
+                    RefNo = req.RefNo,
+                    Description = req.Description
                 };
-                
 
                 await _returnformdata.InsertOneAsync(rec);
 
                 return Ok(new
                 {
-                    message = "SA100 Return Tax Year created successfully.",
+                    message = "SA100 Return created successfully.",
                     data = rec
                 });
             }
@@ -52,6 +70,7 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
                 });
             }
         }
+
 
         [HttpPost("UpdateReturn/{returnId}")]
         public async Task<IActionResult> UpdateSA100Return(
@@ -357,6 +376,134 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
             }
         }
 
+
+        [HttpPost("SaveSA100Field/{returnId}")]
+        public async Task<IActionResult> SaveSA100Field(
+            string clientId,
+            string returnId,
+            [FromBody] SA100FieldUpdateDTO request)
+        {
+            try
+            {
+                // Validate IDs
+                if (!ObjectId.TryParse(clientId, out _) ||
+                    !ObjectId.TryParse(returnId, out _))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid client ID or return ID."
+                    });
+                }
+
+                if (request == null ||
+                    string.IsNullOrWhiteSpace(request.Section) ||
+                    string.IsNullOrWhiteSpace(request.FieldName))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Section and field name are required."
+                    });
+                }
+
+                if (request.Value < 0)
+                {
+                    return BadRequest(new
+                    {
+                        message = "Amount cannot be negative."
+                    });
+                }
+
+                // Allowed fields for each SA100 section
+                var allowedFields = new Dictionary<string, Dictionary<string, string>>
+                {
+                    ["income"] = new Dictionary<string, string>
+                    {
+                        ["ukTaxedInterest"] = "SA100.income.box1",
+                        ["ukUntaxedInterest"] = "SA100.income.box_1",
+                        ["foreignInterest"] = "SA100.income.box3",
+                        ["dividendIncome"] = "SA100.income.box4",
+                        ["statePension"] = "SA100.income.box4_1"
+                    },
+
+                    ["taxReliefs"] = new Dictionary<string, string>
+                    {
+                        ["Box1"] = "SA100.taxReliefs.box1",
+                        ["Box1_1per"] = "SA100.taxReliefs.box1_1per",
+                        ["Box1_1"] = "SA100.taxReliefs.box1_1",
+                        ["Box2"] = "SA100.taxReliefs.box2",
+                        ["Box3"] = "SA100.taxReliefs.box3",
+                        ["Box4"] = "SA100.taxReliefs.box4",
+                        ["Box5"] = "SA100.taxReliefs.box5",
+                        ["Box6"] = "SA100.taxReliefs.box6",
+                        ["Box7"] = "SA100.taxReliefs.box7",
+                        ["Box13"] = "SA100.taxReliefs.box13"
+                    }
+                };
+
+                // Validate section
+                if (!allowedFields.TryGetValue(
+                    request.Section,
+                    out var sectionFields))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid SA100 section."
+                    });
+                }
+
+                // Validate field name
+                if (!sectionFields.TryGetValue(
+                    request.FieldName,
+                    out var fieldPath))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid field name for this section."
+                    });
+                }
+
+                // Find return belonging to the client
+                var filter = Builders<SA100Return>.Filter.And(
+                    Builders<SA100Return>.Filter.Eq(x => x.Id, returnId),
+                    Builders<SA100Return>.Filter.Eq(x => x.ClientId, clientId)
+                );
+
+                // Update only the selected field
+                var update = Builders<SA100Return>.Update
+                    .Set(fieldPath, request.Value);
+
+                var result = await _returnformdata.UpdateOneAsync(
+                    filter,
+                    update
+                );
+
+                if (result.MatchedCount == 0)
+                {
+                    return NotFound(new
+                    {
+                        message = "SA100 return not found for this client."
+                    });
+                }
+
+                return Ok(new
+                {
+                    message = "SA100 field saved successfully.",
+                    section = request.Section,
+                    fieldName = request.FieldName,
+                    value = request.Value
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    message = "An error occurred while saving SA100 data.",
+                    error = ex.Message
+                });
+            }
+        }
+
+
         [HttpGet("GetAllReturns")]
         public async Task<IActionResult> GetAllReturns(string clientId)
         {
@@ -370,15 +517,18 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
                     });
                 }
 
+                var filter = Builders<SA100Return>.Filter
+                    .Eq(x => x.ClientId, clientId);
+
                 var returns = await _returnformdata
-                    .Find(_ => true)
+                    .Find(filter)
                     .ToListAsync();
 
                 if (!returns.Any())
                 {
                     return NotFound(new
                     {
-                        message = "No tax returns found."
+                        message = "No tax returns found for this client."
                     });
                 }
 
@@ -391,14 +541,13 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, new
+                return StatusCode(500, new
                 {
-                    message = "An unexpected error occurred while retrieving tax returns.",
+                    message = "An error occurred while retrieving tax returns.",
                     error = ex.Message
                 });
             }
         }
-
 
         // Add the SA102 form data to the SA100Return document
         [HttpPost("AddSA102Form/{returnId}")]
@@ -553,5 +702,4 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
         }
 
     }
-}
-    
+}    

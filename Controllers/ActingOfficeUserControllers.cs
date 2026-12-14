@@ -17,23 +17,23 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
     [Authorize]
     [Route("api/[controller]")]
     [ApiController]
-    //[AllowAnonymous]
     public class ActingOfficeUserController : ControllerBase
     {
         private readonly IMongoCollection<ActingOfficeUsers> _users;
         private readonly PasswordHasher<ActingOfficeUsers> _passwordHasher;
         private readonly JwtSettings _jwtSettings;
 
-        public ActingOfficeUserController(MongoDbContext context,
+        public ActingOfficeUserController(
+            MongoDbContext context,
             IOptions<JwtSettings> jwtSettings)
         {
             _users = context.Users;
             _passwordHasher = new PasswordHasher<ActingOfficeUsers>();
-            //_jwtSettings = jwtSettings;
             _jwtSettings = jwtSettings.Value;
         }
 
         // POST: api/ActingOfficeUser/register
+        [AllowAnonymous]
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterDto dto)
         {
@@ -44,6 +44,16 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
                     return BadRequest(new
                     {
                         message = "Request data is required."
+                    });
+                }
+
+                if (string.IsNullOrWhiteSpace(dto.FullName) ||
+                    string.IsNullOrWhiteSpace(dto.Email) ||
+                    string.IsNullOrWhiteSpace(dto.Password))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Full name, email and password are required."
                     });
                 }
 
@@ -88,11 +98,14 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, new
-                {
-                    message = "An unexpected error occurred while registering the user.",
-                    error = ex.Message
-                });
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new
+                    {
+                        message = "An unexpected error occurred while registering the user.",
+                        error = ex.Message
+                    }
+                );
             }
         }
 
@@ -111,8 +124,16 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
                     });
                 }
 
-                // Find user by email
-                var email = dto.Email.Trim().ToLowerInvariant();
+                if (string.IsNullOrWhiteSpace(dto.Email) ||
+                    string.IsNullOrWhiteSpace(dto.password))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Email and password are required."
+                    });
+                }
+
+                string email = dto.Email.Trim().ToLowerInvariant();
 
                 var user = await _users
                     .Find(u => u.Email == email)
@@ -126,7 +147,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
                     });
                 }
 
-                // Verify password
                 var result = _passwordHasher.VerifyHashedPassword(
                     user,
                     user.PasswordHash,
@@ -144,16 +164,16 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
                 // Create JWT Claims
                 var claims = new[]
                 {
-            new Claim("sub", user.Id!),
-            new Claim("email", user.Email),
-            new Claim("name", user.FullName),
-            new Claim(
-                "role",
-                string.IsNullOrWhiteSpace(user.Role)
-                    ? "Client"
-                    : user.Role
-            )
-        };
+                    new Claim("sub", user.Id!),
+                    new Claim("email", user.Email),
+                    new Claim("name", user.FullName),
+                    new Claim(
+                        "role",
+                        string.IsNullOrWhiteSpace(user.Role)
+                            ? "Client"
+                            : user.Role
+                    )
+                };
 
                 // Create Security Key
                 var keyBytes = Convert.FromBase64String(
@@ -182,7 +202,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
                 var tokenString = new JwtSecurityTokenHandler()
                     .WriteToken(token);
 
-                // Return Response
                 return Ok(new
                 {
                     message = "Login successful.",
@@ -193,21 +212,26 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
                         userId = user.Id,
                         fullName = user.FullName,
                         email = user.Email,
-                        role = user.Role
+                        role = string.IsNullOrWhiteSpace(user.Role)
+                            ? "Client"
+                            : user.Role
                     }
                 });
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, new
-                {
-                    message = "An unexpected error occurred while processing the login request.",
-                    error = ex.Message
-                });
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new
+                    {
+                        message = "An unexpected error occurred while processing the login request.",
+                        error = ex.Message
+                    }
+                );
             }
         }
 
-   
+        // GET: api/ActingOfficeUser
         [Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> GetAllUsers()
@@ -230,14 +254,18 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, new
-                {
-                    message = "An unexpected error occurred while retrieving users.",
-                    error = ex.Message
-                });
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new
+                    {
+                        message = "An unexpected error occurred while retrieving users.",
+                        error = ex.Message
+                    }
+                );
             }
         }
 
+        // GET: api/ActingOfficeUser/{id}
         [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserById(string id)
@@ -268,11 +296,14 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, new
-                {
-                    message = "An unexpected error occurred while retrieving the user.",
-                    error = ex.Message
-                });
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new
+                    {
+                        message = "An unexpected error occurred while retrieving the user.",
+                        error = ex.Message
+                    }
+                );
             }
         }
     }

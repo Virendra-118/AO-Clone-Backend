@@ -149,24 +149,35 @@
         "IsRequired": true
       },
       {
-        "Name": "YearId",
-        "Type": "System.Int32",
-        "IsRequired": false
-      },
+        "Name": "req",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.TaxReturn.TaxReturnDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "SaveSA100Field",
+    "RelativePath": "api/{clientId}/SaveSA100Field/{returnId}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
       {
-        "Name": "Description",
+        "Name": "clientId",
         "Type": "System.String",
-        "IsRequired": false
+        "IsRequired": true
       },
       {
-        "Name": "IsSA102",
-        "Type": "System.Boolean",
-        "IsRequired": false
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
       },
       {
-        "Name": "IsSA103S",
-        "Type": "System.Boolean",
-        "IsRequired": false
+        "Name": "request",
+        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.SA100.SA100FieldUpdateDTO",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
