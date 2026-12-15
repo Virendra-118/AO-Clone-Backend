@@ -1,7 +1,9 @@
-﻿using MongoDB.Bson.Serialization.Attributes;
+﻿
+using MongoDB.Bson.Serialization.Attributes;
 
 namespace Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms
 {
+    [BsonIgnoreExtraElements]
     public class SA100Form
     {
         public SA100Form()
@@ -16,7 +18,7 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms
         [BsonElement("income"), BsonIgnoreIfNull]
         public SA100IncomeForm Income { get; set; }
 
-        [BsonElement("taxrelief"), BsonIgnoreIfNull]
+        [BsonElement("taxReliefs"), BsonIgnoreIfNull]
         public SA100TaxReliefsForm TaxRelief { get; set; }
 
         [BsonElement("childBenefit"), BsonIgnoreIfNull]

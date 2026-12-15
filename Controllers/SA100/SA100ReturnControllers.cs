@@ -135,6 +135,101 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
             }
         }
 
+        // write for get all returns for a client
+        [HttpGet("GetReturnById/{returnId}")]
+        public async Task<IActionResult> GetSA100ReturnById(
+    [FromRoute] string clientId,
+    [FromRoute] string returnId)
+        {
+            try
+            {
+                if (!ObjectId.TryParse(clientId, out var clientObjectId))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid Client ID."
+                    });
+                }
+
+                if (!ObjectId.TryParse(returnId, out var returnObjectId))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid Return ID."
+                    });
+                }
+
+                var filter = Builders<SA100Return>.Filter.And(
+                    Builders<SA100Return>.Filter.Eq(
+                        "_id", returnObjectId),
+
+                    Builders<SA100Return>.Filter.Eq(
+                        "ClientId", clientObjectId)
+                );
+
+                var existingReturn = await _returnformdata
+                    .Find(filter)
+                    .FirstOrDefaultAsync();
+
+                if (existingReturn == null)
+                {
+                    return NotFound(new
+                    {
+                        message = "Tax Return not found for this client."
+                    });
+                }
+
+                return Ok(existingReturn);
+            }
+            catch (Exception)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new
+                    {
+                        message = "An unexpected error occurred while retrieving the Tax Return."
+                    });
+            }
+        }
+
+        //get all returns for a client
+        [HttpGet("GetReturnsByClientId")]
+        public async Task<IActionResult> GetSA100ReturnsByClientId(
+    [FromRoute] string clientId)
+        {
+            try
+            {
+                if (!ObjectId.TryParse(clientId, out var clientObjectId))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid Client ID."
+                    });
+                }
+
+                var filter = Builders<SA100Return>.Filter.Eq(
+                    "ClientId",
+                    clientObjectId
+                );
+
+                var existingReturns = await _returnformdata
+                    .Find(filter)
+                    .ToListAsync();
+
+                return Ok(existingReturns);
+            }
+            catch (Exception)
+            {
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    new
+                    {
+                        message = "An unexpected error occurred while retrieving Tax Returns."
+                    });
+            }
+        }
+
+
         // SA100MainFrom Add DATA
         [HttpPost("AddMainFormData/{returnId}")]
         public async Task<IActionResult> AddMainFormData( string clientId, string returnId, [FromBody] SA100Form formData)

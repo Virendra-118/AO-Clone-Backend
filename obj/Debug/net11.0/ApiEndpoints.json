@@ -137,6 +137,43 @@
   },
   {
     "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "GetSA100ReturnById",
+    "RelativePath": "api/{clientId}/GetReturnById/{returnId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "returnId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
+    "Method": "GetSA100ReturnsByClientId",
+    "RelativePath": "api/{clientId}/GetReturnsByClientId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.SA100.SA100ReturnControllers",
     "Method": "CreateSA100Return",
     "RelativePath": "api/{clientId}/NewReturn",
     "HttpMethod": "POST",

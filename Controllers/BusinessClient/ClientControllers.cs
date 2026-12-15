@@ -109,7 +109,8 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient
                 client.ContactPerson = dto.ContactPerson.Trim();
                 client.ContactNumber = dto.ContactNumber.Trim();
                 client.Email = dto.Email.Trim().ToLowerInvariant();
-                client.UpdatedAt = DateTime.UtcNow;
+                client.FirstName = dto.FirstName.Trim();
+                client.LastName = dto.LastName.Trim();
 
                 await _clients.ReplaceOneAsync(c => c.Id == dto.Id, client);
 

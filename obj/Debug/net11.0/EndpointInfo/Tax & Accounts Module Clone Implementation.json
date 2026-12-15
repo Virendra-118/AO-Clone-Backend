@@ -339,6 +339,58 @@
         }
       }
     },
+    "/api/{clientId}/GetReturnById/{returnId}": {
+      "get": {
+        "tags": [
+          "SA100ReturnControllers"
+        ],
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "returnId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/{clientId}/GetReturnsByClientId": {
+      "get": {
+        "tags": [
+          "SA100ReturnControllers"
+        ],
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/{clientId}/AddMainFormData/{returnId}": {
       "post": {
         "tags": [
