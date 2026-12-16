@@ -1,4 +1,5 @@
-﻿using MongoDB.Bson;
+﻿
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace Tax___Accounts_Module_Clone_Implementation.Models.Clients
@@ -10,6 +11,9 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.Clients
         [BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; } = string.Empty;
 
+        [BsonElement("ClientReference")]
+        public string ClientReference { get; set; } = string.Empty;
+
         [BsonElement("BusinessName"), BsonIgnoreIfNull]
         public string BusinessName { get; set; } = string.Empty;
 
@@ -19,20 +23,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.Clients
         [BsonElement("Contact"), BsonIgnoreIfNull]
         public string ContactPerson { get; set; } = string.Empty;
 
-        //[BsonElement("Number"), BsonIgnoreIfNull]
-        //public string ContactNumber { get; set; } = string.Empty;
-
-        //[BsonElement("Email"), BsonIgnoreIfNull]
-        //public string Email { get; set; } = string.Empty;
-
-        // Contact Details
-
-        [BsonElement("FirstName"), BsonIgnoreIfNull]
-        public string FirstName { get; set; } = string.Empty;
-
-        [BsonElement("LastName"), BsonIgnoreIfNull]
-        public string LastName { get; set; } = string.Empty;
-
         [BsonElement("PhoneNumber"), BsonIgnoreIfNull]
         public string ContactNumber { get; set; } = string.Empty;
 
@@ -41,6 +31,9 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.Clients
 
         [BsonElement("Notes"), BsonIgnoreIfNull]
         public string Notes { get; set; } = string.Empty;
+
+        [BsonElement("Status")]
+        public string Status { get; set; } = "Active";
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

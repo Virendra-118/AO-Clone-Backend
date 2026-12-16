@@ -383,22 +383,6 @@
   },
   {
     "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
-    "Method": "AddClient",
-    "RelativePath": "api/ClientControllers",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.Business.BusinessClientDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
     "Method": "GetClientById",
     "RelativePath": "api/ClientControllers/{id}",
     "HttpMethod": "GET",
@@ -436,7 +420,18 @@
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "pageNumber",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": []
   },
   {
