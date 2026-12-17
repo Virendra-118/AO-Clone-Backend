@@ -9,7 +9,7 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms
         public SA100Form()
         {
             Income = new();
-            TaxRelief = new();
+            TaxReliefs = new();
             ChildBenefit = new();
             StudentLoan = new();
             FinishingTaxReturn = new();
@@ -19,7 +19,7 @@ namespace Tax___Accounts_Module_Clone_Implementation.Models.SupplementaryForms
         public SA100IncomeForm Income { get; set; }
 
         [BsonElement("taxReliefs"), BsonIgnoreIfNull]
-        public SA100TaxReliefsForm TaxRelief { get; set; }
+        public SA100TaxReliefsForm TaxReliefs { get; set; }
 
         [BsonElement("childBenefit"), BsonIgnoreIfNull]
         public SA100ChildBenefitChargeForm ChildBenefit { get; set; }

@@ -928,10 +928,6 @@
       "SA100FieldUpdateDTO": {
         "type": "object",
         "properties": {
-          "section": {
-            "type": "string",
-            "nullable": true
-          },
           "fieldName": {
             "type": "string",
             "nullable": true
@@ -953,7 +949,7 @@
           "income": {
             "$ref": "#/components/schemas/SA100IncomeForm"
           },
-          "taxRelief": {
+          "taxReliefs": {
             "$ref": "#/components/schemas/SA100TaxReliefsForm"
           },
           "childBenefit": {

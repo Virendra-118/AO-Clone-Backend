@@ -2,8 +2,6 @@
 {
     public class SA100FieldUpdateDTO
     {
-        public string Section { get; set; } = string.Empty;
-
         public string FieldName { get; set; } = string.Empty;
 
         public decimal Value { get; set; }

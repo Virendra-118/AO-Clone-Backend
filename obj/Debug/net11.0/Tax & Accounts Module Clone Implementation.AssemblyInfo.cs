@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Tax & Accounts Module Clone Implementation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+986e1dd32741a395506a032df48433607f5351c9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8937c4a00e3a026a14aac2879bfd128d6b532e77")]
 [assembly: System.Reflection.AssemblyProductAttribute("Tax & Accounts Module Clone Implementation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Tax & Accounts Module Clone Implementation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

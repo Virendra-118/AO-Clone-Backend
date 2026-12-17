@@ -491,7 +491,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
                 }
 
                 if (request == null ||
-                    string.IsNullOrWhiteSpace(request.Section) ||
                     string.IsNullOrWhiteSpace(request.FieldName))
                 {
                     return BadRequest(new
@@ -507,55 +506,57 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
                         message = "Amount cannot be negative."
                     });
                 }
+                string fieldPath = $@"SA100.{request.FieldName}";
 
-                // Allowed fields for each SA100 section
-                var allowedFields = new Dictionary<string, Dictionary<string, string>>
-                {
-                    ["income"] = new Dictionary<string, string>
-                    {
-                        ["ukTaxedInterest"] = "SA100.income.box1",
-                        ["ukUntaxedInterest"] = "SA100.income.box_1",
-                        ["foreignInterest"] = "SA100.income.box3",
-                        ["dividendIncome"] = "SA100.income.box4",
-                        ["statePension"] = "SA100.income.box4_1"
-                    },
+                //// Allowed fields for each SA100 section
+                //var allowedFields = new Dictionary<string, Dictionary<string, string>>
+                //{
+                //    ["income"] = new Dictionary<string, string>
+                //    {
+                //        ["ukTaxedInterest"] = "SA100.income.box1",
+                //        ["ukUntaxedInterest"] = "SA100.income.box_1",
+                //        ["foreignInterest"] = "SA100.income.box3",
+                //        ["dividendIncome"] = "SA100.income.box4",
+                //        ["statePension"] = "SA100.income.box4_1"
+                //    },
 
-                    ["taxReliefs"] = new Dictionary<string, string>
-                    {
-                        ["Box1"] = "SA100.taxReliefs.box1",
-                        ["Box1_1per"] = "SA100.taxReliefs.box1_1per",
-                        ["Box1_1"] = "SA100.taxReliefs.box1_1",
-                        ["Box2"] = "SA100.taxReliefs.box2",
-                        ["Box3"] = "SA100.taxReliefs.box3",
-                        ["Box4"] = "SA100.taxReliefs.box4",
-                        ["Box5"] = "SA100.taxReliefs.box5",
-                        ["Box6"] = "SA100.taxReliefs.box6",
-                        ["Box7"] = "SA100.taxReliefs.box7",
-                        ["Box13"] = "SA100.taxReliefs.box13"
-                    }
-                };
+                //    ["taxReliefs"] = new Dictionary<string, string>
+                //    {
+                //        ["Box1"] = "SA100.taxReliefs.box1",
+                //        ["Box1_1per"] = "SA100.taxReliefs.box1_1per",
+                //        ["Box1_1"] = "SA100.taxReliefs.box1_1",
+                //        ["Box2"] = "SA100.taxReliefs.box2",
+                //        ["Box3"] = "SA100.taxReliefs.box3",
+                //        ["Box4"] = "SA100.taxReliefs.box4",
+                //        ["Box5"] = "SA100.taxReliefs.box5",
+                //        ["Box6"] = "SA100.taxReliefs.box6",
+                //        ["Box7"] = "SA100.taxReliefs.box7",
+                //        ["Box13"] = "SA100.taxReliefs.box13"
+                //    }
+                //};
 
-                // Validate section
-                if (!allowedFields.TryGetValue(
-                    request.Section,
-                    out var sectionFields))
-                {
-                    return BadRequest(new
-                    {
-                        message = "Invalid SA100 section."
-                    });
-                }
+                //// Validate section
+                //if (!allowedFields.TryGetValue(
+                //    request.Section,
+                //    out var sectionFields))
+                //{
+                //    return BadRequest(new
+                //    {
+                //        message = "Invalid SA100 section."
+                //    });
 
-                // Validate field name
-                if (!sectionFields.TryGetValue(
-                    request.FieldName,
-                    out var fieldPath))
-                {
-                    return BadRequest(new
-                    {
-                        message = "Invalid field name for this section."
-                    });
-                }
+                //}
+
+                //// Validate field name
+                //if (!sectionFields.TryGetValue(
+                //    request.FieldName,
+                //    out var fieldPath))
+                //{
+                //    return BadRequest(new
+                //    {
+                //        message = "Invalid field name for this section."
+                //    });
+                //}
 
                 // Find return belonging to the client
                 var filter = Builders<SA100Return>.Filter.And(
@@ -583,7 +584,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
                 return Ok(new
                 {
                     message = "SA100 field saved successfully.",
-                    section = request.Section,
                     fieldName = request.FieldName,
                     value = request.Value
                 });
