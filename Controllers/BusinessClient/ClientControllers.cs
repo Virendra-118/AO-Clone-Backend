@@ -26,7 +26,6 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient
         }
 
         // ================= ADD CLIENT =================
-
         [HttpPost("add")]
         public async Task<IActionResult> AddClient(
             [FromBody] BusinessClientDto dto)
@@ -35,27 +34,108 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient
             {
                 if (dto == null)
                 {
-                    return BadRequest(new { message = "Request data is required." });
+                    return BadRequest(new
+                    {
+                        message = "Request data is required."
+                    });
                 }
 
-                if (string.IsNullOrWhiteSpace(dto.Email))
+                // Required business fields
+                if (string.IsNullOrWhiteSpace(dto.BusinessName))
                 {
-                    return BadRequest(new { message = "Email is required." });
+                    return BadRequest(new
+                    {
+                        message = "Business name is required."
+                    });
                 }
 
-                string email = dto.Email.Trim().ToLowerInvariant();
-
-                var existingClient = await _clients
-                    .Find(c => c.Email == email)
-                    .FirstOrDefaultAsync();
-
-                if (existingClient != null)
+                if (string.IsNullOrWhiteSpace(dto.BusinessType))
                 {
-                    return Conflict(new { message = "Email is already registered." });
+                    return BadRequest(new
+                    {
+                        message = "Business type is required."
+                    });
                 }
 
-                // Generate unique sequential client number
+                // Validate contact details when provided
+                if (!string.IsNullOrWhiteSpace(dto.Email) &&
+                    !System.Net.Mail.MailAddress.TryCreate(dto.Email.Trim(), out _))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Invalid email address."
+                    });
+                }
 
+                string email = dto.Email?.Trim().ToLowerInvariant() ?? "";
+
+                string phoneType = string.IsNullOrWhiteSpace(dto.PhoneType)
+                    ? "Work"
+                    : dto.PhoneType.Trim();
+
+                string emailType = string.IsNullOrWhiteSpace(dto.EmailType)
+                    ? "Work"
+                    : dto.EmailType.Trim();
+
+                string contactMode = string.IsNullOrWhiteSpace(dto.ContactMode)
+                    ? "New"
+                    : dto.ContactMode.Trim();
+
+                // Validate phone type
+                if (!new[] { "Home", "Work", "Mobile" }
+                    .Contains(phoneType, StringComparer.OrdinalIgnoreCase))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Phone type must be Home, Work or Mobile."
+                    });
+                }
+
+                // Validate email type
+                if (!new[] { "Home", "Work" }
+                    .Contains(emailType, StringComparer.OrdinalIgnoreCase))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Email type must be Home or Work."
+                    });
+                }
+
+                if (!new[] { "New", "Existing" }
+                    .Contains(contactMode, StringComparer.OrdinalIgnoreCase))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Contact mode must be New or Existing."
+                    });
+                }
+
+                if (contactMode.Equals("Existing", StringComparison.OrdinalIgnoreCase) &&
+                    string.IsNullOrWhiteSpace(dto.ExistingContactId))
+                {
+                    return BadRequest(new
+                    {
+                        message = "Existing contact ID is required."
+                    });
+                }
+
+                // Check duplicate email only when provided
+                if (!string.IsNullOrWhiteSpace(email))
+                {
+                    var existingClient = await _clients
+                        .Find(c => c.Email == email)
+                        .FirstOrDefaultAsync();
+
+                    if (existingClient != null)
+                    {
+                        return Conflict(new
+                        {
+                            message = "Email is already registered."
+                        });
+                    }
+                }
+
+                // Generate unique sequential client reference
                 var filter = Builders<BsonDocument>.Filter.Eq(
                     "_id",
                     "ClientReference"
@@ -82,30 +162,47 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient
 
                 string clientReference = $"SA-{sequence:D2}";
 
-                // Create new client
-
+                // Create client
                 var client = new ClientBusiness
                 {
                     ClientReference = clientReference,
 
-                    BusinessName = dto.BusinessName?.Trim() ?? "",
+                    BusinessName = dto.BusinessName.Trim(),
+                    BusinessType = dto.BusinessType.Trim(),
 
-                    BusinessType = dto.BusinessType?.Trim() ?? "",
-
+                    // Existing contact fields
                     ContactPerson = dto.ContactPerson?.Trim() ?? "",
-
                     ContactNumber = dto.ContactNumber?.Trim() ?? "",
-
                     Email = email,
-
                     Notes = dto.Notes?.Trim() ?? "",
+
+                    // New contact fields
+                    FirstName = dto.FirstName?.Trim() ?? "",
+                    LastName = dto.LastName?.Trim() ?? "",
+                    Alias = dto.Alias?.Trim() ?? "",
+                    Designation = dto.Designation?.Trim() ?? "",
+                    Mode = dto.Mode?.Trim() ?? "",
+
+                    PhoneType = phoneType,
+                    EmailType = emailType,
+
+                    ContactMode = contactMode,
+                    ExistingContactId = dto.ExistingContactId,
 
                     Status = "Active",
 
                     CreatedAt = DateTime.UtcNow,
-
                     UpdatedAt = DateTime.UtcNow
                 };
+
+                // Keep the existing contact-person field populated
+                // for the business listing.
+                if (string.IsNullOrWhiteSpace(client.ContactPerson))
+                {
+                    client.ContactPerson = string.Join(" ",
+                        new[] { client.FirstName, client.LastName }
+                            .Where(x => !string.IsNullOrWhiteSpace(x)));
+                }
 
                 await _clients.InsertOneAsync(client);
 
@@ -126,94 +223,10 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient
             }
             catch (Exception ex)
             {
+                // Log ex using ILogger in production.
                 return StatusCode(500, new
                 {
-                    message = "An unexpected error occurred while creating the client.",
-                    error = ex.Message
-                });
-            }
-        }
-
-        // ================= UPDATE CLIENT =================
-
-        [HttpPost("update")]
-        public async Task<IActionResult> UpdateClient(
-            [FromBody] BusinessClientDto dto)
-        {
-            try
-            {
-                if (dto == null)
-                {
-                    return BadRequest(new { message = "Request data is required." });
-                }
-
-                if (!ObjectId.TryParse(dto.Id, out _))
-                {
-                    return BadRequest(new { message = "Invalid Client ID." });
-                }
-
-                if (string.IsNullOrWhiteSpace(dto.Email))
-                {
-                    return BadRequest(new { message = "Email is required." });
-                }
-
-                var client = await _clients
-                    .Find(c => c.Id == dto.Id)
-                    .FirstOrDefaultAsync();
-
-                if (client == null)
-                {
-                    return NotFound(new { message = "Client not found." });
-                }
-
-                string email = dto.Email.Trim().ToLowerInvariant();
-
-                var existingClient = await _clients
-                    .Find(c => c.Email == email && c.Id != dto.Id)
-                    .FirstOrDefaultAsync();
-
-                if (existingClient != null)
-                {
-                    return Conflict(new
-                    {
-                        message = "Email is already registered."
-                    });
-                }
-
-                client.BusinessName = dto.BusinessName?.Trim() ?? "";
-
-                client.BusinessType = dto.BusinessType?.Trim() ?? "";
-
-                client.ContactPerson = dto.ContactPerson?.Trim() ?? "";
-
-                client.ContactNumber = dto.ContactNumber?.Trim() ?? "";
-
-                client.Email = email;
-
-                client.Notes = dto.Notes?.Trim() ?? "";
-
-                client.UpdatedAt = DateTime.UtcNow;
-
-                // ClientReference remains unchanged
-
-                await _clients.ReplaceOneAsync(
-                    c => c.Id == dto.Id,
-                    client
-                );
-
-                return Ok(new
-                {
-                    message = "Client updated successfully.",
-                    clientId = client.Id,
-                    clientReference = client.ClientReference
-                });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new
-                {
-                    message = "An unexpected error occurred while updating the client.",
-                    error = ex.Message
+                    message = "An unexpected error occurred while creating the client."
                 });
             }
         }

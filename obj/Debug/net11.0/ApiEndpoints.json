@@ -449,21 +449,5 @@
       }
     ],
     "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Tax___Accounts_Module_Clone_Implementation.Controllers.BusinessClient.ClientControllers",
-    "Method": "UpdateClient",
-    "RelativePath": "api/ClientControllers/update",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "Tax___Accounts_Module_Clone_Implementation.DTOs.Business.BusinessClientDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
   }
 ]

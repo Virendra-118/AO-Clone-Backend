@@ -646,27 +646,49 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
 
         // Add the SA102 form data to the SA100Return document
         [HttpPost("AddSA102Form/{returnId}")]
-        public async Task<IActionResult> AddSA102Form(string clientId, string returnId, [FromBody] SA102Form sa102Form)
+        public async Task<IActionResult> AddSA102Form(
+    string clientId,
+    string returnId,
+    [FromBody] SA102Form sa102Form)
         {
             try
             {
-                if (!ObjectId.TryParse(clientId, out _) || !ObjectId.TryParse(returnId, out _))
+                if (!ObjectId.TryParse(clientId, out _) ||
+                    !ObjectId.TryParse(returnId, out _))
                 {
                     return BadRequest(new
                     {
                         message = "Client ID or Return ID is invalid."
                     });
                 }
-                var filter = Builders<SA100Return>.Filter.Eq("_id", ObjectId.Parse(returnId));
-                var update = Builders<SA100Return>.Update.Set(r => r.SA102, sa102Form);
+
+                if (sa102Form == null)
+                {
+                    return BadRequest(new
+                    {
+                        message = "SA102 form data is required."
+                    });
+                }
+
+                var filter = Builders<SA100Return>.Filter.And(
+                    Builders<SA100Return>.Filter.Eq("_id", ObjectId.Parse(returnId)),
+                    Builders<SA100Return>.Filter.Eq(r => r.ClientId, clientId),
+                    Builders<SA100Return>.Filter.Eq(r => r.SA102, null)
+                );
+
+                var update = Builders<SA100Return>.Update
+                    .Set(r => r.SA102, sa102Form);
+
                 var result = await _returnformdata.UpdateOneAsync(filter, update);
+
                 if (result.MatchedCount == 0)
                 {
                     return NotFound(new
                     {
-                        message = "SA100 Return not found."
+                        message = "Return not found or SA102 form already exists."
                     });
                 }
+
                 return Ok(new
                 {
                     message = "SA102 form data added successfully."
@@ -676,7 +698,7 @@ namespace Tax___Accounts_Module_Clone_Implementation.Controllers.SA100
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, new
                 {
-                    message = "An unexpected error occurred while adding the SA102 form data.",
+                    message = "An unexpected error occurred while adding SA102 form data.",
                     error = ex.Message
                 });
             }
